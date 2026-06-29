@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - Raízes do Nordeste</title>
+<link rel="stylesheet" href="estilo1.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <h1>Raízes do Nordeste</h1>
+
+            <p class="demo">
+    <strong>Login de acesso</strong><br>
+    E-mail: joao123@gmail.com<br>
+    Senha: 12345678
+</p>
+
+    </div>
+
+    <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Digite seu email">
+    </div>
+
+    <div class="input-group">
+        <label>Senha</label>
+        <input type="password" id="senha" placeholder="Digite sua senha">
+    </div>
+
+    <button type="button" onclick="login()">Entrar</button>
+
+
+    <p id="mensagem"></p>
+
+    <div class="texto">
+        Sistema administrativo
+    </div>
+
+</div>
+
+<script>
+
+async function login() {
+
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value.trim();
+    const mensagem = document.getElementById("mensagem");
+
+    mensagem.innerHTML = "";
+
+    if (email === "" || senha === "") {
+
+        mensagem.style.color = "red";
+        mensagem.innerHTML = "Preencha o email e a senha.";
+        return;
+
+    }
+
+/* LOGIN DEMONSTRAÇÃO */
+
+if (
+    email.toLowerCase() === "joao123@gmail.com" &&
+    senha === "12345678"
+) {
+
+    mensagem.style.color = "green";
+    mensagem.innerHTML = "Login Demo realizado com sucesso!";
+
+    localStorage.setItem("usuario", "demo");
+
+    setTimeout(() => {
+
+        window.location.href = "home.html";
+
+    }, 1000);
+
+    return;
+}
+
+    try {
+
+        const resposta = await fetch("api/login.php", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                email: email,
+                senha: senha
+
+            })
+
+        });
+
+        const dados = await resposta.json();
+
+        if (dados.sucesso === true) {
+
+            mensagem.style.color = "green";
+            mensagem.innerHTML = "Login realizado com sucesso!";
+
+            setTimeout(function () {
+
+                window.location.href = "home.html";
+
+            }, 1500);
+
+        } else {
+
+            mensagem.style.color = "red";
+            mensagem.innerHTML = dados.mensagem;
+
+        }
+
+    } catch (erro) {
+
+        console.log(erro);
+
+        mensagem.style.color = "red";
+        mensagem.innerHTML = "Erro ao conectar com o servidor.";
+
+    }
+
+}
+
+</script>

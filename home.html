@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raízes do Nordeste - Home</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #eef6ff;
+      color: #102a43;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #003b73, #0074d9, #4db8ff);
+      color: white;
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom-left-radius: 70px;
+      border-bottom-right-radius: 70px;
+    }
+
+    .conteudo-header {
+      max-width: 800px;
+    }
+
+    header h1 {
+      font-size: 46px;
+      margin-bottom: 15px;
+    }
+
+    header p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+
+    nav {
+      width: 90%;
+      max-width: 900px;
+      margin: -25px auto 30px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      padding: 15px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #00509e;
+      font-weight: bold;
+    }
+
+    .titulo {
+      text-align: center;
+      color: #003b73;
+      font-size: 34px;
+      margin: 45px 20px 10px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: #456;
+      margin-bottom: 25px;
+    }
+
+    .grid-produtos {
+      width: 90%;
+      max-width: 1150px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+    }
+
+    .produto-card {
+      background: white;
+      border-radius: 25px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+      overflow: hidden;
+      transition: 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .produto-card:hover {
+      transform: translateY(-8px);
+      border-color: #4db8ff;
+    }
+
+    .produto-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .produto-info {
+      padding: 20px;
+    }
+
+    .produto-info h3 {
+      color: #00509e;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .produto-info p {
+      color: #52616b;
+      margin-bottom: 15px;
+      min-height: 40px;
+    }
+
+    .preco {
+      font-size: 24px;
+      font-weight: bold;
+      color: #003b73;
+      margin-bottom: 15px;
+    }
+
+    .btn-produto {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #00509e, #008cff);
+      color: white;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-produto:hover {
+      background: linear-gradient(135deg, #003b73, #006cc7);
+    }
+
+    .botao-carrinho {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      width: 70px;
+      height: 70px;
+      border: none;
+      background: #003b73;
+      color: white;
+      font-size: 30px;
+      border-radius: 22px;
+      cursor: pointer;
+      z-index: 1001;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    .contador {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #0099ff;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      border: 2px solid white;
+    }
+
+    .carrinho {
+      position: fixed;
+      top: 0;
+      right: -430px;
+      width: 390px;
+      max-width: 95%;
+      height: 100vh;
+      background: #ffffff;
+      z-index: 1000;
+      padding: 25px;
+      box-shadow: -8px 0 25px rgba(0,0,0,0.25);
+      transition: 0.4s;
+      overflow-y: auto;
+      border-top-left-radius: 30px;
+      border-bottom-left-radius: 30px;
+    }
+
+    .carrinho.ativo {
+      right: 0;
+    }
+
+    .topo-carrinho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      border-bottom: 2px solid #d8ecff;
+      padding-bottom: 15px;
+    }
+
+    .topo-carrinho h2 {
+      color: #003b73;
+    }
+
+    .fechar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #00509e;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .item-carrinho {
+      background: #eef6ff;
+      padding: 14px;
+      border-radius: 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .item-carrinho h4 {
+      color: #003b73;
+      margin-bottom: 5px;
+    }
+
+    .item-carrinho p {
+      color: #52616b;
+    }
+
+    .controle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .controle button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 10px;
+      background: #0074d9;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .quantidade {
+      font-weight: bold;
+      color: #003b73;
+    }
+
+    .total-area {
+      margin-top: 25px;
+      background: #d8ecff;
+      padding: 18px;
+      border-radius: 20px;
+    }
+
+    .total-area h3 {
+      color: #003b73;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .btn-finalizar {
+      width: 100%;
+      border: none;
+      padding: 15px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #003b73, #008cff);
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-finalizar:hover {
+      background: linear-gradient(135deg, #00284d, #006cc7);
+    }
+
+    footer {
+      margin-top: 80px;
+      background: linear-gradient(135deg, #001f3f, #00509e);
+      color: white;
+      padding: 45px 25px 20px;
+      border-top: 6px solid #4db8ff;
+    }
+
+    .footer-conteudo {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      text-align: left;
+    }
+
+    .footer-bloco h3 {
+      margin-bottom: 12px;
+      color: #d8ecff;
+      font-size: 21px;
+    }
+
+    .footer-bloco p,
+    .footer-bloco li {
+      color: #eef6ff;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .footer-bloco ul {
+      list-style: none;
+    }
+
+    .footer-final {
+      max-width: 1100px;
+      margin: 30px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.25);
+      text-align: center;
+      color: #d8ecff;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 34px;
+      }
+
+      header {
+        border-bottom-left-radius: 35px;
+        border-bottom-right-radius: 35px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      .botao-carrinho {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+      }
+
+      .carrinho {
+        width: 100%;
+        right: -100%;
+        border-radius: 0;
+      }
+
+      .titulo {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="home">
+    <div class="conteudo-header">
+      <h1> Raízes do Nordeste</h1>
+      <p>
+        Uma home simples, moderna e azul para apresentar os produtos principais
+        da lanchonete com carrinho de compras funcional.
+      </p>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#home">Início</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#carrinho" onclick="abrirCarrinho()">Carrinho</a></li>
+    </ul>
+  </nav>
+
+  <button class="botao-carrinho" onclick="abrirCarrinho()">
+    🛒
+    <span class="contador" id="contador">0</span>
+  </button>
+
+  <section id="produtos">
+    <h2 class="titulo">Cardápio Principal</h2>
+    <p class="subtitulo">Escolha um dos 5 produtos principais da casa.</p>
+
+    <div class="grid-produtos">
+
+      <div class="produto-card">
+        <img src="imagens/bolo de chocolate.png" alt="Bolo de Chocolate">
+        <div class="produto-info">
+          <h3> Bolo de Chocolate</h3>
+          <p>Bolo macio com cobertura cremosa de chocolate.</p>
+          <div class="preco">R$ 24,99</div>
+          <button class="btn-produto" onclick="adicionarProduto('Bolo de Chocolate')">
+            Adicionar ao Carrinho
+          </button>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <img src="imagens/coca-cola.png" alt="Coca-Cola">
+        <div class="produto-info">
+          <h3> Coca-Cola</h3>
+          <p>Refrigerante gelado para acompanhar seu lanche.</p>
+          <div class="preco">R$ 6,99</div>
+          <button class="btn-produto" onclick="adicionarProduto('Coca-Cola')">
+            Adicionar ao Carrinho
+          </button>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <img src="imagens/coxinha.png" alt="Coxinha">
+        <div class="produto-info">
+          <h3> Coxinha</h3>
+          <p>Salgado tradicional recheado com frango.</p>
+          <div class="preco">R$ 6,00</div>
+          <button class="btn-produto" onclick="adicionarProduto('Coxinha')">
+            Adicionar ao Carrinho
+          </button>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <img src="imagens/hamburger.png" alt="Hambúrguer">
+        <div class="produto-info">
+          <h3> Hambúrguer</h3>
+          <p>Pão macio, carne especial e sabor marcante.</p>
+          <div class="preco">R$ 22,00</div>
+          <button class="btn-produto" onclick="adicionarProduto('Hambúrguer')">
+            Adicionar ao Carrinho
+          </button>
+        </div>
+      </div>
+
+      <div class="produto-card">
+        <img src="imagens/suco natural.png" alt="Suco Natural">
+        <div class="produto-info">
+          <h3>🍹 Suco Natural</h3>
+          <p>Suco feito com fruta fresca e bem gelado.</p>
+          <div class="preco">R$ 6,00</div>
+          <button class="btn-produto" onclick="adicionarProduto('Suco Natural')">
+            Adicionar ao Carrinho
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="carrinho" id="carrinho">
+    <div class="topo-carrinho">
+      <h2>Seu Carrinho</h2>
+      <button class="fechar" onclick="fecharCarrinho()">X</button>
+    </div>
+
+    <div id="lista-carrinho"></div>
+
+    <div class="total-area">
+      <h3>Total: R$ <span id="total">0.00</span></h3>
+      <button class="btn-finalizar" onclick="finalizarPedido()">
+        Finalizar Pedido
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-conteudo">
+      <div class="footer-bloco">
+        <h3>Raízes do Nordeste</h3>
+        <p>Uma lanchonete com sabores simples, caseiros e preparados com cuidado para cada cliente.</p>
+      </div>
+
+      <div class="footer-bloco">
+        <h3>Atendimento</h3>
+        <ul>
+          <li>Segunda a sábado</li>
+          <li>07h às 20h</li>
+          <li>Pedidos direto pelo site</li>
+        </ul>
+      </div>
+
+      <div class="footer-bloco">
+        <h3>Localização</h3>
+        <p>Brazlândia - DF</p>
+        <p>Comida rápida, saborosa e feita na hora.</p>
+      </div>
+    </div>
+
+    <div class="footer-final">
+      © 2026 Raízes do Nordeste. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script>
+    let carrinho = [];
+
+    const produtos = {
+      "Bolo de Chocolate": 24.99,
+      "Coca-Cola": 6.99,
+      "Coxinha": 6.00,
+      "Hambúrguer": 22.00,
+      "Suco Natural": 6.00
+    };
+
+    function abrirCarrinho() {
+      document.getElementById("carrinho").classList.add("ativo");
+    }
+
+    function fecharCarrinho() {
+      document.getElementById("carrinho").classList.remove("ativo");
+    }
+
+    function adicionarProduto(nome) {
+      const produtoExiste = carrinho.find(item => item.nome === nome);
+
+      if (produtoExiste) {
+        produtoExiste.quantidade++;
+      } else {
+        carrinho.push({
+          nome: nome,
+          preco: produtos[nome],
+          quantidade: 1
+        });
+      }
+
+      atualizarCarrinho();
+    }
+
+    function aumentarProduto(nome) {
+      const produto = carrinho.find(item => item.nome === nome);
+
+      if (produto) {
+        produto.quantidade++;
+      }
+
+      atualizarCarrinho();
+    }
+
+    function diminuirProduto(nome) {
+      const produto = carrinho.find(item => item.nome === nome);
+
+      if (!produto) return;
+
+      if (produto.quantidade > 1) {
+        produto.quantidade--;
+      } else {
+        carrinho = carrinho.filter(item => item.nome !== nome);
+      }
+
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById("lista-carrinho");
+      const contador = document.getElementById("contador");
+      const total = document.getElementById("total");
+
+      lista.innerHTML = "";
+
+      let quantidadeTotal = 0;
+      let valorTotal = 0;
+
+      carrinho.forEach(item => {
+        quantidadeTotal += item.quantidade;
+        valorTotal += item.preco * item.quantidade;
+
+        lista.innerHTML += `
+          <div class="item-carrinho">
+            <div>
+              <h4>${item.nome}</h4>
+              <p>R$ ${item.preco.toFixed(2)}</p>
+            </div>
+
+            <div class="controle">
+              <button onclick="diminuirProduto('${item.nome}')">-</button>
+              <span class="quantidade">${item.quantidade}</span>
+              <button onclick="aumentarProduto('${item.nome}')">+</button>
+            </div>
+          </div>
+        `;
+      });
+
+      contador.innerText = quantidadeTotal;
+      total.innerText = valorTotal.toFixed(2);
+    }
+
+    async function finalizarPedido() {
+
+  if (carrinho.length === 0) {
+    alert("Seu carrinho está vazio!");
+    return;
+  }
+
+  let valorTotal = 0;
+
+  carrinho.forEach(item => {
+    valorTotal += item.preco * item.quantidade;
+  });
+
+  try {
+
+    const resposta = await fetch("api/pedidos.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        carrinho: carrinho,
+        total: valorTotal
+      })
+    });
+
+    const dados = await resposta.json();
+
+    alert("Pagamento aprovado!\n\n" + dados.mensagem);
+
+    carrinho = [];
+    atualizarCarrinho();
+    fecharCarrinho();
+
+  } catch (erro) {
+
+    console.log(erro);
+    alert("Erro ao finalizar pedido.");
+  }
+}
+  </script>
+
+</body>
+</html>
